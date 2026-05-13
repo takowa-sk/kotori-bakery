@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-base: #FAF8F5;
+  --color-base-sub: #EFECE5;
+  --color-accent: #AD5D4E;
+  --color-accent-sub: #75848C;
+  --color-text-main: #2C2825;
+  --color-text-sub: #78706A;
+  --color-border: #E3DDD3;
+
+  /* Typography */
+  --font-sans: var(--font-sans), sans-serif;
+  --font-serif: var(--font-serif), serif;
+  --font-en: var(--font-en), serif;
+  --font-lora: var(--font-lora), serif;
+  --font-hand: var(--font-hand), cursive;
+
+  /* Radius */
+  --radius-button: 2px;
+  --radius-card: 4px;
+
+  /* Shadow */
+  --shadow-premium: 0 4px 20px -4px rgba(45, 40, 37, 0.05);
+}
+
+@layer base {
+  *, ::after, ::before {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-base);
+    color: var(--color-text-main);
+    font-family: var(--font-sans);
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  a {
+    transition: opacity 0.3s ease;
+  }
+
+  a:hover {
+    opacity: 0.7;
+  }
+}
