@@ -1,12 +1,13 @@
 import { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = 'https://kotori-bakery.example.com';
+  const baseUrl = 'https://kotori-bakery.vercel.app';
 
   return {
     rules: {
       userAgent: '*',
       allow: '/',
+      disallow: ['/_next/static/', '/api/'],
     },
     sitemap: `${baseUrl}/sitemap.xml`,
   };

@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { SHOP_DATA } from '@/lib/shop';
+import { BRAND_COLORS } from '@/lib/colors';
 
 export const runtime = 'edge';
 
@@ -21,14 +22,14 @@ export default async function Image() {
     (
       <div
         style={{
-          background: '#FAF8F5',
+          background: BRAND_COLORS.base,
           width: '100%',
           height: '100%',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          border: '24px solid #E3DDD3',
+          border: `24px solid ${BRAND_COLORS.border}`,
         }}
       >
         <div
@@ -37,14 +38,14 @@ export default async function Image() {
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            border: '1px solid #AD5D4E',
+            border: `1px solid ${BRAND_COLORS.accent}`,
             padding: '60px 80px',
           }}
         >
           <div
             style={{
               fontSize: 24,
-              color: '#AD5D4E',
+              color: BRAND_COLORS.accent,
               letterSpacing: '0.4em',
               marginBottom: 20,
               textTransform: 'uppercase',
@@ -55,7 +56,7 @@ export default async function Image() {
           <div
             style={{
               fontSize: 72,
-              color: '#2C2825',
+              color: BRAND_COLORS.textMain,
               letterSpacing: '0.1em',
               textTransform: 'uppercase',
               textAlign: 'center',
@@ -67,7 +68,7 @@ export default async function Image() {
           <div
             style={{
               fontSize: 20,
-              color: '#75848C',
+              color: BRAND_COLORS.accentSub,
               letterSpacing: '0.6em',
               textTransform: 'uppercase',
             }}

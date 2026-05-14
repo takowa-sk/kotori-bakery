@@ -13,8 +13,7 @@ import Footer from '@/components/layout/Footer';
 import MobileBar from '@/components/layout/MobileBar';
 import { SHOP_DATA } from '@/lib/shop';
 
-// TODO: Vercel デプロイ後に正式 URL に差し替え
-const BASE_URL = 'https://kotori-bakery.example.com';
+const BASE_URL = SHOP_DATA.url;
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -22,13 +21,14 @@ export const metadata: Metadata = {
     template: `%s | ${SHOP_DATA.name}`,
     default: `${SHOP_DATA.name}｜福岡市中央区薬院のパン屋`,
   },
-  description: `福岡市中央区薬院のベーカリー「${SHOP_DATA.name}」。パリで修業した店主が、九州産小麦と発酵バターで焼き上げるヴィエノワズリー。毎朝7:30から、自家焙煎コーヒーと共にお待ちしております。`,
+  description: `福岡市中央区薬院のベーカリー。パリで修業した店主が、九州産小麦と発酵バターで焼き上げるヴィエノワズリーと自家焙煎コーヒーを毎朝7:30よりご用意しています。`,
   openGraph: {
     title: {
       template: `%s | ${SHOP_DATA.name}`,
       default: `${SHOP_DATA.name}｜福岡市中央区薬院のパン屋`,
     },
     description: `福岡市中央区薬院のベーカリー「${SHOP_DATA.name}」。パリで修業した店主が、九州産小麦と発酵バターで焼き上げるヴィエノワズリー。毎朝7:30から、自家焙煎コーヒーと共にお待ちしております。`,
+    url: '/',
     type: 'website',
     locale: 'ja_JP',
     siteName: SHOP_DATA.name,
@@ -61,10 +61,11 @@ export default function RootLayout({
     '@context': 'https://schema.org',
     '@type': 'Bakery',
     name: SHOP_DATA.name,
+    description: `福岡市中央区薬院のベーカリー「${SHOP_DATA.name}」。パリで修業した店主が、九州産小麦と発酵バターで焼き上げるヴィエノワズリーと自家焙煎コーヒー。`,
     image: `${BASE_URL}/images/hero.webp`,
     '@id': `${BASE_URL}/#bakery`,
     url: BASE_URL,
-    telephone: SHOP_DATA.tel,
+    telephone: '+81-92-741-1234',
     priceRange: '¥¥',
     servesCuisine: ['Bakery', 'French', 'Coffee'],
     address: {
@@ -109,8 +110,14 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:bg-base focus:text-text-main focus:px-4 focus:py-2 focus:rounded-button focus:shadow-premium focus:outline-2 focus:outline-accent"
+        >
+          メインコンテンツへスキップ
+        </a>
         <Header />
-        <main className="flex-grow pt-[80px] md:pt-0">
+        <main id="main" className="flex-grow pt-[80px] md:pt-0">
           {children}
         </main>
         <Footer />

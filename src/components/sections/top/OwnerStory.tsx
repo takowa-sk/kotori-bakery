@@ -7,7 +7,7 @@ import { SHOP_DATA } from '@/lib/shop';
 export default function OwnerStory() {
   return (
     <section className="py-24 md:py-32 bg-base">
-      <div className="max-w-[1180px] mx-auto px-6">
+      <div className="max-w-default mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           {/* Image Content */}
           <div className="relative">
@@ -17,7 +17,8 @@ export default function OwnerStory() {
                   src="/images/story-process.webp"
                   alt="生地を扱う職人の手元"
                   fill
-                  className="object-cover rounded-[2px]"
+                  sizes="(min-width: 1024px) 580px, 100vw"
+                  className="object-cover rounded-button"
                 />
               </div>
             </FadeIn>
@@ -27,7 +28,8 @@ export default function OwnerStory() {
                   src="/images/story-paris.webp"
                   alt="パリの街角の風景"
                   fill
-                  className="object-cover rounded-[2px] shadow-2xl border-4 border-base"
+                  sizes="(min-width: 1024px) 380px, 66vw"
+                  className="object-cover rounded-button shadow-2xl border-4 border-base"
                 />
               </div>
             </FadeIn>
@@ -43,8 +45,8 @@ export default function OwnerStory() {
             />
             
             <FadeIn delay={0.2} direction="up">
-              <div className="font-serif text-text-main leading-[1.9] space-y-6">
-                <h3 className="text-xl font-bold mb-4">林田 葵 / Aoi Hayashida</h3>
+              <div className="font-serif text-text-main leading-loose space-y-6">
+                <h3 className="text-xl font-bold mb-4">林田 あおい / Aoi Hayashida</h3>
                 <p>
                   パリの老舗ベーカリーでの修業時代、一番の転機は『生地の仕込み』を任された日でした。パンの出来栄えは、その日の気温や湿度に敏感に反応します。師匠からは『レシピではなく、生地の声を聞け』と何度も叩き込まれました。
                 </p>

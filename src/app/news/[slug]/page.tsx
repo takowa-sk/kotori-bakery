@@ -11,6 +11,10 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
+export function generateStaticParams() {
+  return NEWS_ARTICLES.map((article) => ({ slug: article.slug }));
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = NEWS_ARTICLES.find((a) => a.slug === slug);
@@ -21,6 +25,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: article.excerpt,
     alternates: {
       canonical: `/news/${slug}`,
+    },
+    openGraph: {
+      title: article.title,
+      description: article.excerpt,
+      url: `/news/${slug}`,
+      type: 'article',
     },
   };
 }
@@ -39,10 +49,10 @@ export default async function NewsArticlePage({ params }: Props) {
       '@type': 'Article',
       headline: article.title,
       datePublished: article.date.replace(/\./g, '-'),
-      image: article.image ? `https://kotori-bakery.example.com${article.image}` : undefined,
+      image: article.image ? `https://kotori-bakery.vercel.app${article.image}` : undefined,
       author: {
         '@type': 'Person',
-        name: '林田 葵',
+        name: '林田 あおい',
       },
     },
     {
@@ -53,19 +63,19 @@ export default async function NewsArticlePage({ params }: Props) {
           '@type': 'ListItem',
           position: 1,
           name: 'TOP',
-          item: 'https://kotori-bakery.example.com',
+          item: 'https://kotori-bakery.vercel.app',
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'お知らせ',
-          item: 'https://kotori-bakery.example.com/news',
+          item: 'https://kotori-bakery.vercel.app/news',
         },
         {
           '@type': 'ListItem',
           position: 3,
           name: article.title,
-          item: `https://kotori-bakery.example.com/news/${slug}`,
+          item: `https://kotori-bakery.vercel.app/news/${slug}`,
         },
       ],
     },
@@ -77,10 +87,10 @@ export default async function NewsArticlePage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="max-w-[1180px] mx-auto px-6">
+      <div className="max-w-default mx-auto px-6">
         <Breadcrumbs items={[{ name: 'News', href: '/news' }, { name: article.title }]} />
 
-        <article className="max-w-[800px] mx-auto">
+        <article className="max-w-narrow mx-auto">
           <FadeIn direction="up">
             <header className="mb-12">
               <div className="flex items-center gap-4 mb-6">
@@ -88,7 +98,7 @@ export default async function NewsArticlePage({ params }: Props) {
                   {article.date}
                 </time>
                 <span className={cn(
-                  "text-[10px] font-serif px-2 py-0.5 rounded-[2px] tracking-widest border",
+                  "text-xxs font-serif px-2 py-0.5 rounded-button tracking-widest border",
                   article.category === '新作' ? "border-accent text-accent" : "border-text-sub text-text-sub"
                 )}>
                   {article.category}
@@ -100,18 +110,19 @@ export default async function NewsArticlePage({ params }: Props) {
             </header>
 
             {article.image && (
-              <div className="relative aspect-[16/9] mb-12 rounded-[2px] overflow-hidden">
+              <div className="relative aspect-[16/9] mb-12 rounded-button overflow-hidden">
                 <Image
                   src={article.image}
                   alt={article.title}
                   fill
+                  sizes="(min-width: 768px) 800px, 100vw"
                   className="object-cover"
                 />
               </div>
             )}
 
-            <div 
-              className="font-serif text-text-main leading-[2] space-y-8 prose prose-accent max-w-none"
+            <div
+              className="font-serif text-text-main leading-loose space-y-8 prose prose-accent max-w-none"
               dangerouslySetInnerHTML={{ __html: article.content }}
             />
 

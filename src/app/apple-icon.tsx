@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { BRAND_COLORS } from '@/lib/colors';
 
 export const runtime = 'edge';
 
@@ -14,13 +15,13 @@ export default function Icon() {
       <div
         style={{
           fontSize: 120,
-          background: '#AD5D4E',
+          background: BRAND_COLORS.accent,
           width: '100%',
           height: '100%',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: '#FAF8F5',
+          color: BRAND_COLORS.base,
           borderRadius: '24px',
           fontWeight: 'bold',
         }}

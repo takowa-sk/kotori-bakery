@@ -6,6 +6,7 @@ export interface MenuItem {
   image: string;
   category: 'meal' | 'savory' | 'sweet' | 'seasonal' | 'drink';
   allergens?: string[];
+  featured?: boolean;
 }
 
 export const MENU_ITEMS: MenuItem[] = [
@@ -18,6 +19,7 @@ export const MENU_ITEMS: MenuItem[] = [
     image: '/images/menu-croissant.webp',
     category: 'meal',
     allergens: ['小麦', '乳', '卵'],
+    featured: true,
   },
   {
     id: 'pain-au-chocolat',
@@ -27,6 +29,7 @@ export const MENU_ITEMS: MenuItem[] = [
     image: '/images/menu-chocolat.webp',
     category: 'meal',
     allergens: ['小麦', '乳', '卵'],
+    featured: true,
   },
   {
     id: 'baguette',
@@ -46,16 +49,6 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'meal',
     allergens: ['小麦'],
   },
-  {
-    id: 'pain-de-mie',
-    name: '角食パン',
-    price: 420,
-    description: '北海道産ゆめちからを100%使用。湯種製法により、翌朝も吸い付くような「もっちり」とした食感が持続します。',
-    image: '/images/menu-raisin.webp', // Placeholder
-    category: 'meal',
-    allergens: ['小麦', '乳'],
-  },
-
   // Savory Breads
   {
     id: 'bacon-epi',
@@ -112,6 +105,7 @@ export const MENU_ITEMS: MenuItem[] = [
     image: '/images/menu-danish.webp',
     category: 'sweet',
     allergens: ['小麦', '乳', '卵'],
+    featured: true,
   },
 
   // Seasonal
@@ -123,6 +117,7 @@ export const MENU_ITEMS: MenuItem[] = [
     image: '/images/menu-rustic.webp',
     category: 'seasonal',
     allergens: ['小麦', '乳'],
+    featured: true,
   },
 
   // Drinks

@@ -10,7 +10,7 @@ export interface NewsArticle {
 
 export const NEWS_ARTICLES: NewsArticle[] = [
   {
-    slug: 'autumn-seasonal-bread',
+    slug: 'seasonal-lemon-rustic',
     title: '初夏の新作「レモンとホワイトチョコのリュスティック」販売開始のお知らせ',
     date: '2026.05.10',
     category: '新作',

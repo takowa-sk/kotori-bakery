@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import FadeIn from '@/components/ui/FadeIn';
 import SectionHeader from '@/components/ui/SectionHeader';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
-import { SHOP_DATA } from '@/lib/shop';
+import { SHOP_DATA, SHOP_NOTES } from '@/lib/shop';
 import { MapPin, Phone, Clock, Train, Car } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -10,6 +10,10 @@ export const metadata: Metadata = {
   description: 'コトリ・ベーカリー & コーヒーへのアクセス方法。地下鉄薬院駅・西鉄薬院駅からの詳細なルート案内、営業時間、地図をご覧いただけます。駐車場のご案内もこちら。',
   alternates: {
     canonical: '/access',
+  },
+  openGraph: {
+    title: 'アクセス・営業時間',
+    url: '/access',
   },
 };
 
@@ -22,13 +26,13 @@ export default function AccessPage() {
         '@type': 'ListItem',
         position: 1,
         name: 'TOP',
-        item: 'https://kotori-bakery.example.com',
+        item: 'https://kotori-bakery.vercel.app',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'アクセス・営業時間',
-        item: 'https://kotori-bakery.example.com/access',
+        item: 'https://kotori-bakery.vercel.app/access',
       },
     ],
   };
@@ -39,7 +43,7 @@ export default function AccessPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="max-w-[1180px] mx-auto px-6">
+      <div className="max-w-default mx-auto px-6">
         <Breadcrumbs items={[{ name: 'Access' }]} />
         
         <SectionHeader en="Access & Info" ja="店舗情報・アクセス" align="left" />
@@ -47,8 +51,9 @@ export default function AccessPage() {
         <div className="space-y-24">
           {/* Map Section */}
           <FadeIn direction="up">
-            <div className="relative h-[400px] md:h-[600px] w-full rounded-[2px] overflow-hidden border border-border">
+            <div className="relative h-[400px] md:h-[600px] w-full rounded-button overflow-hidden border border-border">
               <iframe
+                title="コトリ・ベーカリーの所在地（Google マップ）"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.846636733221!2d130.39868777644264!3d33.58334467333668!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x354191986427a1df%3A0x7d0e427187a55250!2z6Jas6Zmi6aeF!5e0!3m2!1sja!2sjp!4v1715569800000!5m2!1sja!2sjp"
                 width="100%"
                 height="100%"
@@ -74,7 +79,7 @@ export default function AccessPage() {
                     <p className="text-lg">{SHOP_DATA.address}</p>
                     <p className="flex items-center gap-3">
                       <Phone size={18} className="text-accent" />
-                      {SHOP_DATA.tel}
+                      {SHOP_DATA.tel.display}
                     </p>
                   </div>
                 </div>
@@ -99,8 +104,8 @@ export default function AccessPage() {
                     </div>
                   </dl>
                   <p className="font-serif text-xs text-text-sub leading-loose">
-                    ※ パンが無くなり次第、営業を終了させていただきます。<br />
-                    ※ 祝日月曜は営業、翌火曜が振替休業となります。
+                    {SHOP_NOTES.closingNotice}<br />
+                    {SHOP_NOTES.holidayNotice}
                   </p>
                 </div>
               </div>

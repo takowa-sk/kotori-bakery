@@ -1,9 +1,12 @@
 import { MetadataRoute } from 'next';
 import { NEWS_ARTICLES } from '@/lib/news';
 
+// Fixed timestamp representing the most recent structural / content update
+// to the site. Update this manually when making significant changes.
+const SITE_LAST_UPDATED = new Date('2026-05-14T00:00:00.000Z');
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://kotori-bakery.example.com';
-  const lastModified = new Date();
+  const baseUrl = 'https://kotori-bakery.vercel.app';
 
   const staticRoutes = [
     '',
@@ -13,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/access',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified,
+    lastModified: SITE_LAST_UPDATED,
     changeFrequency: 'weekly' as const,
     priority: route === '' ? 1.0 : 0.8,
   }));

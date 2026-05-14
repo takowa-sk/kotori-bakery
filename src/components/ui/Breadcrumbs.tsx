@@ -7,7 +7,7 @@ interface BreadcrumbsProps {
 
 export default function Breadcrumbs({ items }: BreadcrumbsProps) {
   return (
-    <nav className="flex items-center gap-2 font-serif text-[10px] md:text-xs tracking-widest text-text-sub mb-8 md:mb-12">
+    <nav className="flex items-center gap-2 font-serif text-xxs md:text-xs tracking-widest text-text-sub mb-8 md:mb-12">
       <Link href="/" className="hover:text-accent transition-colors">
         TOP
       </Link>

@@ -9,8 +9,8 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'primary', size = 'md', ...props }, ref) => {
     const variants = {
-      primary: 'bg-accent text-base hover:opacity-90',
-      secondary: 'bg-accent-sub text-base hover:opacity-90',
+      primary: 'bg-accent text-white hover:opacity-90',
+      secondary: 'bg-accent-sub text-white hover:opacity-90',
       outline: 'bg-transparent border border-border hover:bg-base-sub text-text-main',
       ghost: 'bg-transparent hover:bg-base-sub text-text-main',
     };
@@ -25,7 +25,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         className={cn(
-          'inline-flex items-center justify-center rounded-[2px] font-serif tracking-widest transition-all duration-300 disabled:opacity-50 disabled:pointer-events-none',
+          'inline-flex items-center justify-center rounded-button font-serif tracking-widest transition-all duration-300 disabled:opacity-50 disabled:pointer-events-none',
           variants[variant],
           sizes[size],
           className

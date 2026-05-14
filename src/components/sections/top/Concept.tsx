@@ -5,7 +5,7 @@ import SectionHeader from '@/components/ui/SectionHeader';
 export default function Concept() {
   return (
     <section className="py-24 md:py-32 bg-base overflow-hidden">
-      <div className="max-w-[1180px] mx-auto px-6">
+      <div className="max-w-default mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           {/* Text Content */}
           <div className="order-2 lg:order-1">
@@ -17,7 +17,7 @@ export default function Concept() {
             />
             
             <FadeIn delay={0.2} direction="up">
-              <div className="font-serif text-text-main leading-[2] space-y-8 text-justify md:text-left">
+              <div className="font-serif text-text-main leading-loose space-y-8 text-justify md:text-left">
                 <p>
                   パリ10区の路地裏。冬の朝の凍てつくような寒さの中で、オーブンの前だけが唯一の安らぎでした。3年間の修業で学んだのは、完璧な層を成すクロワッサンを作る技術だけではありません。それは、まだ街が眠っている時間に誰かの朝を準備する、職人としての静かな誇りです。
                 </p>
@@ -39,7 +39,8 @@ export default function Concept() {
                   src="/images/concept.webp"
                   alt="生地を捏ねる職人の手元"
                   fill
-                  className="object-cover rounded-[2px] shadow-premium"
+                  sizes="(min-width: 1024px) 570px, 100vw"
+                  className="object-cover rounded-button shadow-premium"
                 />
                 {/* Decorative Elements */}
                 <div className="absolute -bottom-6 -left-6 w-32 h-32 border-l border-b border-accent/30 hidden md:block" />

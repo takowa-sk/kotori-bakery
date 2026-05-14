@@ -12,6 +12,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/news',
   },
+  openGraph: {
+    title: 'お知らせ',
+    url: '/news',
+  },
 };
 
 export default function NewsPage() {
@@ -23,13 +27,13 @@ export default function NewsPage() {
         '@type': 'ListItem',
         position: 1,
         name: 'TOP',
-        item: 'https://kotori-bakery.example.com',
+        item: 'https://kotori-bakery.vercel.app',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'お知らせ',
-        item: 'https://kotori-bakery.example.com/news',
+        item: 'https://kotori-bakery.vercel.app/news',
       },
     ],
   };
@@ -40,24 +44,24 @@ export default function NewsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="max-w-[1180px] mx-auto px-6">
+      <div className="max-w-default mx-auto px-6">
         <Breadcrumbs items={[{ name: 'News' }]} />
-        
+
         <SectionHeader en="News & Updates" ja="お知らせ" align="left" />
 
-        <div className="max-w-[800px] mx-auto space-y-8">
+        <div className="max-w-narrow mx-auto space-y-8">
           {NEWS_ARTICLES.map((article, index) => (
             <FadeIn key={article.slug} delay={index * 0.1} direction="up">
               <Link
                 href={`/news/${article.slug}`}
-                className="group block bg-base-sub/30 hover:bg-base-sub/60 transition-colors p-6 md:p-8 rounded-[2px] border border-border/50"
+                className="group block bg-base-sub/30 hover:bg-base-sub/60 transition-colors p-6 md:p-8 rounded-button border border-border/50"
               >
                 <div className="flex flex-col md:flex-row md:items-center gap-4 mb-4">
                   <time className="font-en text-sm text-text-sub tracking-widest">
                     {article.date}
                   </time>
                   <span className={cn(
-                    "w-fit text-[10px] font-serif px-2 py-0.5 rounded-[2px] tracking-widest border",
+                    "w-fit text-xxs font-serif px-2 py-0.5 rounded-button tracking-widest border",
                     article.category === '新作' ? "border-accent text-accent" : "border-text-sub text-text-sub"
                   )}>
                     {article.category}
@@ -69,7 +73,7 @@ export default function NewsPage() {
                 <p className="font-serif text-sm text-text-sub leading-relaxed line-clamp-2">
                   {article.excerpt}
                 </p>
-                <div className="mt-6 flex items-center gap-2 font-en text-[10px] tracking-widest uppercase text-accent group-hover:gap-4 transition-all">
+                <div className="mt-6 flex items-center gap-2 font-en text-xxs tracking-widest uppercase text-accent group-hover:gap-4 transition-all">
                   Read More <span>→</span>
                 </div>
               </Link>

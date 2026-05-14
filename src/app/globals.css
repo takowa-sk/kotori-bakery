@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  /* Colors */
+  /* Colors (adjusted for WCAG AA contrast) */
   --color-base: #FAF8F5;
   --color-base-sub: #EFECE5;
-  --color-accent: #AD5D4E;
-  --color-accent-sub: #75848C;
+  --color-accent: #A05548;        /* was #AD5D4E — darkened for contrast */
+  --color-accent-sub: #5C6770;    /* was #75848C — darkened for contrast */
   --color-text-main: #2C2825;
-  --color-text-sub: #78706A;
+  --color-text-sub: #6B6259;      /* was #78706A — darkened for contrast */
   --color-border: #E3DDD3;
 
   /* Typography */
@@ -17,9 +17,17 @@
   --font-lora: var(--font-lora), serif;
   --font-hand: var(--font-hand), cursive;
 
+  /* Type scale extensions (normalize sub-12px arbitrary values) */
+  --text-xxs: 10px;
+  --text-xs: 12px;
+
   /* Radius */
   --radius-button: 2px;
   --radius-card: 4px;
+
+  /* Container widths */
+  --container-default: 1180px;
+  --container-narrow: 800px;   /* article body, news list, story origin section */
 
   /* Shadow */
   --shadow-premium: 0 4px 20px -4px rgba(45, 40, 37, 0.05);
@@ -52,5 +60,11 @@
 
   a:hover {
     opacity: 0.7;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
   }
 }

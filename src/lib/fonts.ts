@@ -1,13 +1,16 @@
-import { Shippori_Mincho, Zen_Kaku_Gothic_New, Marcellus, Lora, Homemade_Apple } from 'next/font/google';
+import { Noto_Serif_JP, Noto_Sans_JP, Marcellus, Lora, Homemade_Apple } from 'next/font/google';
 
-export const shipporiMincho = Shippori_Mincho({
+// Japanese serif (formerly Shippori Mincho).
+// Noto Serif JP includes Japanese glyph ranges via unicode-range descriptors.
+export const shipporiMincho = Noto_Serif_JP({
   weight: ['400', '700'],
   subsets: ['latin'],
   variable: '--font-serif',
   display: 'swap',
 });
 
-export const zenKakuGothic = Zen_Kaku_Gothic_New({
+// Japanese sans (formerly Zen Kaku Gothic New).
+export const zenKakuGothic = Noto_Sans_JP({
   weight: ['400', '700'],
   subsets: ['latin'],
   variable: '--font-sans',

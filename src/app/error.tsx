@@ -31,7 +31,7 @@ export default function Error({
         <div className="flex flex-col md:flex-row gap-4 justify-center">
           <button
             onClick={() => reset()}
-            className="px-8 py-4 bg-accent text-base font-serif text-sm tracking-widest hover:opacity-90 transition-opacity"
+            className="px-8 py-4 bg-accent text-white font-serif text-sm tracking-widest hover:opacity-90 transition-opacity"
           >
             もう一度試す
           </button>

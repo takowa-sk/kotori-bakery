@@ -7,9 +7,13 @@ import { MENU_ITEMS } from '@/lib/menu';
 
 export const metadata: Metadata = {
   title: 'お品書き',
-  description: 'コトリ・ベーカリー & コーヒーのメニュー一覧。パリ仕込みのクロワッサンから、福岡・薬院ならではの明太フランス、自家焙煎コーヒーまで、職人のこだわりが詰まったラインナップをご紹介します。',
+  description: 'コトリ・ベーカリーのメニュー。パリ仕込みのクロワッサンから、薬院ならではの明太フランス、自家焙煎コーヒーまで、職人のラインナップをご紹介します。',
   alternates: {
     canonical: '/menu',
+  },
+  openGraph: {
+    title: 'お品書き',
+    url: '/menu',
   },
 };
 
@@ -30,13 +34,13 @@ export default function MenuPage() {
         '@type': 'ListItem',
         position: 1,
         name: 'TOP',
-        item: 'https://kotori-bakery.example.com',
+        item: 'https://kotori-bakery.vercel.app',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'お品書き',
-        item: 'https://kotori-bakery.example.com/menu',
+        item: 'https://kotori-bakery.vercel.app/menu',
       },
     ],
   };
@@ -47,7 +51,7 @@ export default function MenuPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="max-w-[1180px] mx-auto px-6">
+      <div className="max-w-default mx-auto px-6">
         <Breadcrumbs items={[{ name: 'Menu' }]} />
         
         <SectionHeader en="Our Menu" ja="お品書き" align="left" />
@@ -70,15 +74,16 @@ export default function MenuPage() {
                   </div>
                 </FadeIn>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16">
                   {items.map((item, index) => (
                     <FadeIn key={item.id} delay={index * 0.05} direction="up" distance={20}>
                       <div className="group">
-                        <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] mb-6">
+                        <div className="relative aspect-[4/3] overflow-hidden rounded-button mb-6">
                           <Image
                             src={item.image}
                             alt={item.name}
                             fill
+                            sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
                             className="object-cover transition-transform duration-700 group-hover:scale-110"
                           />
                         </div>
@@ -98,7 +103,7 @@ export default function MenuPage() {
                             {item.allergens.map((allergen) => (
                               <span
                                 key={allergen}
-                                className="text-[9px] font-serif border border-border px-1.5 py-0.5 text-text-sub rounded-[1px]"
+                                className="text-xxs font-serif border border-border px-1.5 py-0.5 text-text-sub rounded-[1px]"
                               >
                                 {allergen}
                               </span>
@@ -114,7 +119,7 @@ export default function MenuPage() {
           })}
         </div>
 
-        <FadeIn delay={0.4} className="mt-32 p-12 bg-base-sub rounded-[2px] text-center border border-border/50">
+        <FadeIn delay={0.4} className="mt-32 p-12 bg-base-sub rounded-button text-center border border-border/50">
           <p className="font-serif text-sm text-text-sub leading-loose">
             ※ 表示価格はすべて税込です。<br />
             ※ 商品は毎日店舗で手作りしているため、数に限りがございます。<br />

@@ -2,49 +2,26 @@ import Image from 'next/image';
 import Link from 'next/link';
 import FadeIn from '@/components/ui/FadeIn';
 import SectionHeader from '@/components/ui/SectionHeader';
-
-const RECOMMEND_BREADS = [
-  {
-    name: 'クロワッサン・オ・ブール',
-    price: '320',
-    description: 'AOP発酵バターを使用。27層に折り重ね、高温で一気に焼き上げることで、外側のキャラメリゼされたような香ばしさと、内側のしっとりとした気泡のコントラストを追求しました。',
-    image: '/images/menu-croissant.webp',
-  },
-  {
-    name: 'パン・オ・ショコラ',
-    price: '360',
-    description: '仏ヴァローナ社のバトンショコラを贅沢に2本包み込みました。バターの塩気とカカオの苦味が調和する、パリの朝の定番です。',
-    image: '/images/menu-chocolat.webp',
-  },
-  {
-    name: '季節のフルーツデニッシュ',
-    price: '450',
-    description: '自家製カスタードと、地元・福岡の旬の果実を合わせました。生地のサクサク感を損なわないよう、提供直前に仕上げています。',
-    image: '/images/menu-danish.webp',
-  },
-  {
-    name: 'リュスティック',
-    price: '280',
-    description: '長時間低温発酵により、小麦本来の甘みを最大限に引き出しました。クラストの力強い食感と、加水率を高めたクラムのみずみずしさが特徴です。',
-    image: '/images/menu-rustic.webp',
-  },
-];
+import { MENU_ITEMS } from '@/lib/menu';
 
 export default function Recommend() {
+  const featured = MENU_ITEMS.filter((item) => item.featured);
+
   return (
     <section id="menu" className="py-24 md:py-32 bg-base-sub">
-      <div className="max-w-[1180px] mx-auto px-6">
+      <div className="max-w-default mx-auto px-6">
         <SectionHeader en="Today's Bread" ja="本日のおすすめ" />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {RECOMMEND_BREADS.map((bread, index) => (
-            <FadeIn key={bread.name} delay={index * 0.1} direction="up" distance={20}>
-              <div className="group bg-base rounded-[2px] overflow-hidden shadow-premium h-full flex flex-col">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {featured.map((bread, index) => (
+            <FadeIn key={bread.id} delay={index * 0.1} direction="up" distance={20}>
+              <div className="group bg-base rounded-button overflow-hidden shadow-premium h-full flex flex-col">
                 <div className="relative aspect-square overflow-hidden">
                   <Image
                     src={bread.image}
                     alt={bread.name}
                     fill
+                    sizes="(min-width: 1024px) 290px, (min-width: 768px) 50vw, 100vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                 </div>

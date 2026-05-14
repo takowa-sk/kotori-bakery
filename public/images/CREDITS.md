@@ -37,14 +37,15 @@
 
 | ファイル | 解像度 | サイズ | 使用ページ・セクション |
 |---------|--------|--------|----------------------|
-| `hero.webp` | 1344×768 (16:9) | 77 KB | TOP / Hero（フルスクリーン背景 + OG 画像） |
+| `hero.webp` | 2000×1125 (16:9) | 125 KB | TOP / Hero（≥768px、フルスクリーン背景 + OG 画像） |
+| `hero-mobile.webp` | 1200×2133 (9:16) | 135 KB | TOP / Hero（< 768px、mobile portrait viewport） |
 | `concept.webp` | 1856×2304 (4:5) | 184 KB | TOP / Concept、TOP / Atmosphere（再利用） |
 | `atmosphere-counter.webp` | 1792×2400 (3:4) | 209 KB | TOP / Atmosphere（1枚目） |
 | `atmosphere-terrace.webp` | 2000×1342 (3:2) | 277 KB | TOP / Atmosphere（2枚目）、Story Ch.2、News サムネ |
 | `story-paris.webp` | 1762×1315 (4:3) | 188 KB | TOP / Atmosphere（3枚目）、TOP / OwnerStory（小） |
-| `story-process.webp` | 2000×2000 (1:1) | 366 KB | TOP / OwnerStory（メイン） |
+| `story-process.webp` | 2000×2000 (1:1) | 258 KB | TOP / OwnerStory（メイン） |
 
-**合計 6 枚 / 約 1.3 MB**
+**合計 7 枚 / 約 1.4 MB**
 
 ### 撮影スタイル
 

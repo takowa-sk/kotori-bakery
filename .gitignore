@@ -52,3 +52,9 @@ IMAGE_PROMPTS.md
 
 # Local image generation script (defensive — deleted from project)
 scripts/generate-images.ts
+
+# Internal audit reports (kept local only)
+AUDIT_REPORT.md
+FIX_LOG.md
+AUDIT_REPORT_UI.md
+FIX_LOG_UI.md

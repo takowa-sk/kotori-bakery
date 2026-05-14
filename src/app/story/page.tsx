@@ -7,9 +7,13 @@ import { SHOP_DATA } from '@/lib/shop';
 
 export const metadata: Metadata = {
   title: '私たちについて',
-  description: 'コトリ・ベーカリー & コーヒーの歩み。パリでの厳しい修業時代、福岡・薬院という地を選んだ理由、そして店名に込めた想い。店主・林田葵のパン作りに対する情熱とこだわりをお伝えします。',
+  description: 'コトリ・ベーカリーの歩み。パリでの修業時代、薬院という地を選んだ理由、店名に込めた想い、店主・林田あおいのパン作りへのこだわりをお伝えします。',
   alternates: {
     canonical: '/story',
+  },
+  openGraph: {
+    title: '私たちについて',
+    url: '/story',
   },
 };
 
@@ -22,13 +26,13 @@ export default function StoryPage() {
         '@type': 'ListItem',
         position: 1,
         name: 'TOP',
-        item: 'https://kotori-bakery.example.com',
+        item: 'https://kotori-bakery.vercel.app',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: '私たちについて',
-        item: 'https://kotori-bakery.example.com/story',
+        item: 'https://kotori-bakery.vercel.app/story',
       },
     ],
   };
@@ -39,7 +43,7 @@ export default function StoryPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="max-w-[1180px] mx-auto px-6">
+      <div className="max-w-default mx-auto px-6">
         <Breadcrumbs items={[{ name: 'Story' }]} />
         
         <SectionHeader en="Our Story" ja="私たちについて" align="left" />
@@ -48,15 +52,15 @@ export default function StoryPage() {
           {/* Section 1: Paris */}
           <section className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <FadeIn direction="left" className="order-2 lg:order-1">
-              <div className="relative aspect-[3/2] rounded-[2px] overflow-hidden">
-                <Image src="/images/story-paris-detail.webp" alt="パリの古い街角" fill className="object-cover" />
+              <div className="relative aspect-[3/2] rounded-button overflow-hidden">
+                <Image src="/images/story-paris-detail.webp" alt="パリの古い街角" fill sizes="(min-width: 1024px) 580px, 100vw" className="object-cover" />
               </div>
             </FadeIn>
             <FadeIn direction="right" className="order-1 lg:order-2">
               <div className="space-y-6">
                 <span className="font-en text-accent tracking-widest uppercase text-sm">Chapter 01</span>
                 <h2 className="font-serif text-2xl md:text-3xl tracking-wider text-text-main">パリ10区、夜明け前の静寂の中で。</h2>
-                <div className="font-serif text-text-main leading-[2] space-y-6 text-justify">
+                <div className="font-serif text-text-main leading-loose space-y-6 text-justify">
                   <p>
                     パン職人を志し、単身フランスへ渡ったのは20代半ばのことでした。パリ10区にある小さな、しかし地元で長く愛されるベーカリーでの修業は、想像以上に過酷なものでした。冬のパリは日が短く、朝4時の出勤時はまだ街全体が深い眠りの中にあります。凍てつく空気の中、地下の作業場へ降り、最初に行うのは石床の掃除とオーブンの火入れ。あの重厚な鉄扉から漏れ出る熱気だけが、唯一の温もりでした。
                   </p>
@@ -74,7 +78,7 @@ export default function StoryPage() {
               <div className="space-y-6">
                 <span className="font-en text-accent tracking-widest uppercase text-sm">Chapter 02</span>
                 <h2 className="font-serif text-2xl md:text-3xl tracking-wider text-text-main">福岡・薬院。街の温度に惹かれて。</h2>
-                <div className="font-serif text-text-main leading-[2] space-y-6 text-justify">
+                <div className="font-serif text-text-main leading-loose space-y-6 text-justify">
                   <p>
                     帰国後、自分の店を持つ場所を探して全国を歩きました。最終的に選んだのは、故郷である福岡の、中心部から少し離れた「薬院」という街でした。ここには、都会の利便性がありながら、どこかゆったりとした時間が流れています。早朝、公園を散歩する人、通勤途中に立ち止まって空を見上げる人。そんな街の穏やかな温度感が、私が作りたかった「日常のパン」の風景にぴったりと重なったのです。
                   </p>
@@ -85,19 +89,19 @@ export default function StoryPage() {
               </div>
             </FadeIn>
             <FadeIn direction="right">
-              <div className="relative aspect-[3/2] rounded-[2px] overflow-hidden">
-                <Image src="/images/atmosphere-terrace.webp" alt="薬院の街並み" fill className="object-cover" />
+              <div className="relative aspect-[3/2] rounded-button overflow-hidden">
+                <Image src="/images/atmosphere-terrace.webp" alt="薬院の街並み" fill sizes="(min-width: 1024px) 580px, 100vw" className="object-cover" />
               </div>
             </FadeIn>
           </section>
 
           {/* Section 3: Origin */}
           <section className="bg-base-sub -mx-6 px-6 py-24 md:py-32">
-            <div className="max-w-[800px] mx-auto text-center space-y-8">
+            <div className="max-w-narrow mx-auto text-center space-y-8">
               <FadeIn direction="up">
                 <span className="font-en text-accent tracking-widest uppercase text-sm">The Origin</span>
                 <h2 className="font-serif text-2xl md:text-3xl tracking-wider text-text-main mt-4">店名「コトリ」に込めた願い。</h2>
-                <div className="font-serif text-text-main leading-[2] space-y-6 mt-8">
+                <div className="font-serif text-text-main leading-loose space-y-6 mt-8">
                   <p>
                     パリの修業時代、唯一の息抜きは休憩時間に近くの公園でバゲットの端切れをかじることでした。すると、どこからともなく小鳥たちが集まってきて、足元で小さく囀りながらパン屑を待つのです。その光景は、どんなに仕事が厳しくても、私を優しい気持ちにさせてくれました。
                   </p>
@@ -132,7 +136,7 @@ export default function StoryPage() {
                       0{i + 1}
                     </div>
                     <h3 className="font-serif text-xl mb-4">{item.title}</h3>
-                    <p className="font-serif text-sm text-text-sub leading-[2]">{item.text}</p>
+                    <p className="font-serif text-sm text-text-sub leading-loose">{item.text}</p>
                   </FadeIn>
                 ))}
              </div>
