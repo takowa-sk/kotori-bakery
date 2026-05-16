@@ -51,7 +51,7 @@ export default function Hero() {
           <FadeIn delay={0.6} direction="up" distance={20}>
             <p className="mt-6 md:mt-8 font-serif text-base md:text-lg text-text-main leading-relaxed [word-break:keep-all] [overflow-wrap:anywhere] [line-break:strict] [text-shadow:0_1px_2px_rgba(250,248,245,0.4)]">
               パリの薫りをのせて、朝7時30分。<br className="hidden md:block" />
-              薬院の街並みに寄り添う、小さなベーカリー。
+              薬院で焼く、小さなベーカリー。
             </p>
           </FadeIn>
         </div>
